@@ -52,9 +52,15 @@ the .NET SDK.
 8. Build the producer from the notes, run it, and confirm from its output which
    partitions and offsets the 5 messages landed on. Which messages shared a
    partition, and why?
+   
+   The messages for the same customer is sent to the same partition,and the other messages of the other customer went to a different partition. This occured because the same customer is repeated twice accordingly with index of the loop inside producers code. (1%2=1, 2%2=0, 3%2=1, 4%2=0 and 5%2=1).
+   
 9. Build the consumer from the notes with `group.id=order-processor`, run it, and
    confirm it reads all 5 messages. Stop it, run the producer again to send 5 more,
    then start the consumer again. Does it re-read the first 5? Explain.
+   
+   No, it does not re-read the first five messages because it kept following the commit offset. 
+   
 10. Start a second instance of the consumer with the same `group.id` while the first
     is running. Observe how the 3 partitions are split between the two instances. Now
     start a third and a fourth instance. What happens to the fourth?
